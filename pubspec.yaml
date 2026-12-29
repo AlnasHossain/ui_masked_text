@@ -1,6 +1,6 @@
 name: ui_masked_text
 description: A declarative Flutter UI widget to safely mask and obfuscate sensitive read-only data (emails, phones, credit cards) preventing shoulder-surfing.
-version: 0.0.4
+version: 0.0.5
 homepage: https://github.com/AlnasHossain/ui_masked_text
 repository: https://github.com/AlnasHossain/ui_masked_text
 issue_tracker: https://github.com/AlnasHossain/ui_masked_text/issues
@@ -13,10 +13,8 @@ topics:
   - widget
 
 screenshots:
-  - description: Client profile with every sensitive value masked, light theme.
+  - description: Client profile with every sensitive value masked.
     path: screenshots/profile_light.png
-  - description: Client profile with every sensitive value masked, dark theme.
-    path: screenshots/profile_dark.png
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

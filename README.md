@@ -7,9 +7,7 @@ A Flutter text widget that masks private values such as emails, phone numbers an
 
 It only changes what is shown on screen. The original value stays in memory, so don't treat it as encryption.
 
-| Light | Dark |
-| --- | --- |
-| <img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/profile_light.png" width="260" alt="Client profile, light theme"> | <img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/profile_dark.png" width="260" alt="Client profile, dark theme"> |
+<img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/demo.gif" width="260" alt="Client profile demo"> <img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/profile_light.png" width="260" alt="Client profile">
 
 ## Features
 * Seven built-in formats: `name`, `email`, `phone`, `creditCard`, `bankAccount`, `ssn` and `token`.
@@ -22,7 +20,7 @@ Add `ui_masked_text` to your `pubspec.yaml` dependencies:
 
 ```yaml
 dependencies:
-  ui_masked_text: ^0.0.4
+  ui_masked_text: ^0.0.5
 ```
 
 ## Basic Usage

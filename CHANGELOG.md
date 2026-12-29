@@ -1,3 +1,7 @@
+## 0.0.5
+
+* Added a demo GIF to the README.
+
 ## 0.0.4
 
 * The package no longer imports the Material library, so it works in any Flutter app.
