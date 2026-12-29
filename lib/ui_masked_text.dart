@@ -1,11 +1,12 @@
-library ui_masked_text;
+/// A text widget that masks emails, phone numbers, cards and other private data.
+library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Defines the supported types of data masking.
 enum MaskType {
   /// Masks an email address, preserving the first two characters and the domain.
-  /// Example: `donjohn@gmail.com` -> `do*****@gmail.com`
+  /// Example: `donjohn@gmail.com` -> `do•••••@gmail.com`
   email,
 
   /// Masks a phone number, preserving only the last few digits.
@@ -27,7 +28,7 @@ enum MaskType {
 
   /// Masks an API key, crypto wallet, or token.
   /// Preserves the first 4 and last 4 characters, masking the middle.
-  /// Example: `sk_live_998877665544` -> `sk_l••••••••5544`
+  /// Example: `sk_live_998877665544` -> `sk_l••••••••••••5544`
   token,
 
   /// Masks a person's name. Preserves the first name and the first letter
@@ -202,7 +203,6 @@ class MaskedText extends StatelessWidget {
 
     if (parts.isEmpty || cleanName.isEmpty) return name;
 
-    // Handle single-word names (e.g., just "John")
     if (parts.length == 1) {
       if (cleanName.length <= 2) return cleanName;
       final visible = cleanName.substring(0, 2);
@@ -210,7 +210,6 @@ class MaskedText extends StatelessWidget {
       return '$visible$masked';
     }
 
-    // Handle multi-word names
     final firstName = parts.first;
     final lastName = parts.last;
 

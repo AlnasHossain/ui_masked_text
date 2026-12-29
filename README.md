@@ -1,26 +1,33 @@
 # UI Masked Text
 
-A simple, declarative Flutter widget to safely mask and obfuscate sensitive read-only data (Personally Identifiable Information) to prevent shoulder-surfing.
+[![pub package](https://img.shields.io/pub/v/ui_masked_text.svg)](https://pub.dev/packages/ui_masked_text)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/AlnasHossain/ui_masked_text/blob/main/LICENSE)
 
-Stop writing messy regex in your `utils.dart` file and use a dedicated UI component designed for financial dashboards, CRM ledgers, and secure profile screens.
+A Flutter text widget that masks private values such as emails, phone numbers and card numbers, so they can't be read over someone's shoulder.
+
+It only changes what is shown on screen. The original value stays in memory, so don't treat it as encryption.
+
+| Light | Dark |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/profile_light.png" width="260" alt="Client profile, light theme"> | <img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/profile_dark.png" width="260" alt="Client profile, dark theme"> |
 
 ## Features
-* **7 Built-in PII Formats:** Standardized masking for `email`, `phone`, `creditCard`, `bankAccount`, `ssn`, `token` (API/Crypto), and `name`.
-* **Custom Logic Escape Hatch:** Use `MaskType.custom` to pass your own masking function for internal company IDs, wallet addresses, or license plates.
-* **Highly Customizable:** Easily override the default `•` masking character, adjust the number of visible ending characters, and pass custom `TextStyle`s.
-* **Zero Dependencies:** Built entirely with pure Dart string manipulation. No native code, no transient dependencies, guaranteeing a perfect 140/140 pub.dev score.
+* Seven built-in formats: `name`, `email`, `phone`, `creditCard`, `bankAccount`, `ssn` and `token`.
+* `MaskType.custom` for your own rule.
+* Change the mask character, the number of visible characters and the text style.
+* No dependencies.
 
 ## Getting started
 Add `ui_masked_text` to your `pubspec.yaml` dependencies:
 
 ```yaml
 dependencies:
-  ui_masked_text: ^0.0.1
+  ui_masked_text: ^0.0.4
 ```
 
 ## Basic Usage
 
-Import the package and drop the `MaskedText` widget anywhere you'd normally use a standard `Text` widget.
+Use `MaskedText` where you would use `Text`.
 
 ```dart
 import 'package:ui_masked_text/ui_masked_text.dart';
@@ -31,11 +38,11 @@ MaskedText('Joe Smith', maskType: MaskType.name)
 
 // 2. Email (Keeps the first 2 letters and the domain intact)
 MaskedText('donjohn@gmail.com', maskType: MaskType.email) 
-// Renders: do*****@gmail.com
+// Renders: do•••••@gmail.com
 
 // 3. Phone Number (Shows only the last 4 digits)
 MaskedText('+91 98765 43210', maskType: MaskType.phone) 
-// Renders: •••••••••3210
+// Renders: ••••••••3210
 
 // 4. Credit Card (Formats into blocks of 4)
 MaskedText('4111222233334444', maskType: MaskType.creditCard) 
@@ -51,15 +58,13 @@ MaskedText('123456789', maskType: MaskType.ssn)
 
 // 7. API / Crypto Token (Shows first 4 and last 4)
 MaskedText('sk_live_998877665544', maskType: MaskType.token) 
-// Renders: sk_l••••••••5544
+// Renders: sk_l••••••••••••5544
 ```
 
-## Customization & Advanced Usage
-
-You have full control over the masking characters, the visibility length, and the text styling.
+## Customization
 
 ```dart
-// Customize the mask character and visible tail length
+// Another mask character, two visible digits
 MaskedText(
   '9876543210',
   maskType: MaskType.phone,
@@ -68,7 +73,7 @@ MaskedText(
   style: TextStyle(fontSize: 16, color: Colors.grey),
 ) // Renders: XXXXXXXX10
 
-// Use a completely custom rule for internal/custom IDs
+// Your own rule
 MaskedText(
   'ABC-FIN-998822',
   maskType: MaskType.custom,
@@ -78,7 +83,13 @@ MaskedText(
     }
     return input;
   },
-) // Renders: SMC-XXXXXX22
+) // Renders: ABC-XXXXXX22
 ```
 
-Check out the `example/` folder for a fully working demonstration!
+## Example
+
+The [`example`](https://github.com/AlnasHossain/ui_masked_text/tree/main/example) folder has a complete client profile with a switch to show or hide the values.
+
+## Issues
+
+Found a bug or missing a feature? Open an issue on [GitHub](https://github.com/AlnasHossain/ui_masked_text/issues).

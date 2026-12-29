@@ -1,3 +1,10 @@
+## 0.0.4
+
+* The package no longer imports the Material library, so it works in any Flutter app.
+* New example app, a client profile with a switch to show or hide the values, in light and dark themes.
+* Added screenshots, topics and widget tests.
+* Corrected the masked output shown in the README and API docs.
+
 ## 0.0.3
 
 * Updated example names across files for demo.

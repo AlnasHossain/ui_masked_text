@@ -1,14 +1,14 @@
-import 'package:example/main.dart'; // Ensure this points to your main.dart
+import 'package:example/main.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Example app loads', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(
-      const ExampleApp(),
-    ); // Fixed: Changed MyApp to ExampleApp
+  testWidgets('switch shows and hides the values', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+    expect(find.text('•••• •••• •••• 4444'), findsOneWidget);
 
-    // Verify that the title is present on the screen.
-    expect(find.text('UI Masked Text Demo'), findsWidgets);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(find.text('4111 2222 3333 4444'), findsOneWidget);
   });
 }
