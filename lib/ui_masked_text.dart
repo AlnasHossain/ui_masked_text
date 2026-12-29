@@ -22,7 +22,8 @@ enum MaskType {
   /// Example: `123456789012` -> `••••••••9012`
   bankAccount,
 
-  /// Masks a National ID or Social Security Number into a 3-2-4 layout.
+  /// Masks a 9-digit National ID or Social Security Number into a 3-2-4 layout.
+  /// Anything that isn't 9 digits long is hidden completely.
   /// Example: `123456789` -> `•••-••-6789`
   ssn,
 
@@ -115,11 +116,14 @@ class MaskedText extends StatelessWidget {
     }
   }
 
+  /// Hides every character, for values that don't fit the expected format.
+  String _maskAll(String value) => maskChar * value.length;
+
   /// Masks an email by keeping the first 2 characters of the username
   /// and the full domain intact.
   String _maskEmail(String email) {
     final parts = email.split('@');
-    if (parts.length != 2) return text;
+    if (parts.length != 2) return _maskAll(email);
 
     final username = parts[0];
     final domain = parts[1];
@@ -149,7 +153,7 @@ class MaskedText extends StatelessWidget {
   /// Masks a credit card into blocks of 4, hiding the first 12 digits.
   String _maskCreditCard(String card) {
     final cleanCard = card.replaceAll(RegExp(r'\D'), '');
-    if (cleanCard.length <= 4) return card;
+    if (cleanCard.length <= 4) return _maskAll(card);
 
     final lastFour = cleanCard.substring(cleanCard.length - 4);
     final block = maskChar * 4;
@@ -173,7 +177,7 @@ class MaskedText extends StatelessWidget {
   /// Masks a 9-digit SSN or National ID into a standard 3-2-4 format.
   String _maskSsn(String ssn) {
     final cleanSsn = ssn.replaceAll(RegExp(r'\D'), '');
-    if (cleanSsn.length != 9) return ssn; // Returns raw if not exactly 9 digits
+    if (cleanSsn.length != 9) return _maskAll(ssn);
 
     final lastFour = cleanSsn.substring(5);
     final block3 = maskChar * 3;
@@ -186,7 +190,7 @@ class MaskedText extends StatelessWidget {
   /// and last 4 characters.
   String _maskToken(String token) {
     final cleanToken = token.trim();
-    if (cleanToken.length <= 8) return token; // Too short to safely mask
+    if (cleanToken.length <= 8) return _maskAll(token);
 
     final firstFour = cleanToken.substring(0, 4);
     final lastFour = cleanToken.substring(cleanToken.length - 4);
@@ -204,7 +208,7 @@ class MaskedText extends StatelessWidget {
     if (parts.isEmpty || cleanName.isEmpty) return name;
 
     if (parts.length == 1) {
-      if (cleanName.length <= 2) return cleanName;
+      if (cleanName.length <= 2) return _maskAll(cleanName);
       final visible = cleanName.substring(0, 2);
       final masked = maskChar * (cleanName.length - 2);
       return '$visible$masked';

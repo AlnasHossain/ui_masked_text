@@ -30,6 +30,26 @@ void main() {
     });
   }
 
+  const unexpected = [
+    (MaskType.name, 'Jo'),
+    (MaskType.email, 'donjohn.gmail.com'),
+    (MaskType.email, 'don@john@gmail.com'),
+    (MaskType.creditCard, '4111'),
+    (MaskType.ssn, '12345678'),
+    (MaskType.ssn, '123456789012'),
+    (MaskType.token, 'sk_live'),
+  ];
+
+  for (final (type, input) in unexpected) {
+    testWidgets('hides all of "$input" as ${type.name}', (tester) async {
+      await _expectMasked(
+        tester,
+        MaskedText(input, maskType: type),
+        '•' * input.length,
+      );
+    });
+  }
+
   testWidgets('uses the given mask character and visible length',
       (tester) async {
     await _expectMasked(

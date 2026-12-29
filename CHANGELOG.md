@@ -1,3 +1,7 @@
+## 0.0.6
+
+* **Fix:** Values that don't fit their format are now hidden completely. Before, `email`, `creditCard`, `ssn`, `token` and short names could show the original text.
+
 ## 0.0.5
 
 * Added a demo GIF to the README.

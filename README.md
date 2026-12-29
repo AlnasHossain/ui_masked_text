@@ -7,11 +7,12 @@ A Flutter text widget that masks private values such as emails, phone numbers an
 
 It only changes what is shown on screen. The original value stays in memory, so don't treat it as encryption.
 
-<img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/demo.gif" width="260" alt="Client profile demo"> <img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/profile_light.png" width="260" alt="Client profile">
+<img src="https://raw.githubusercontent.com/AlnasHossain/ui_masked_text/main/screenshots/demo.gif" width="260" alt="Client profile demo">
 
 ## Features
 * Seven built-in formats: `name`, `email`, `phone`, `creditCard`, `bankAccount`, `ssn` and `token`.
 * `MaskType.custom` for your own rule.
+* A value that doesn't fit its format, such as an email without an `@`, is hidden completely.
 * Change the mask character, the number of visible characters and the text style.
 * No dependencies.
 
@@ -20,7 +21,7 @@ Add `ui_masked_text` to your `pubspec.yaml` dependencies:
 
 ```yaml
 dependencies:
-  ui_masked_text: ^0.0.5
+  ui_masked_text: ^0.0.6
 ```
 
 ## Basic Usage
